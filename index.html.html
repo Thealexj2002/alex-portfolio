@@ -1,0 +1,418 @@
+<title>Alex Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky slim nav, split hero (intro + notebook-style code card), then ruled sections with a left label column. */
+:root {
+  --bg: #F4F6FA;
+  --surface: #FFFFFF;
+  --fg: #0F1629;
+  --muted: #4B566B;
+  --line: #D9DFEA;
+  --accent: #2447F5;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #E4EAFF;
+  --code-bg: #0F1629;
+  --code-fg: #D6DEF5;
+  --c-kw: #8FA8FF;
+  --c-str: #7FD6B0;
+  --c-com: #7D8AA8;
+  --font-display: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1020; --surface: #121A2F; --fg: #E7ECF8; --muted: #9AA6C1; --line: #232D48;
+    --accent: #8DA2FF; --accent-fg: #0B1020; --accent-soft: #1A2547; --code-bg: #070B16; --code-fg: #D6DEF5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1020; --surface: #121A2F; --fg: #E7ECF8; --muted: #9AA6C1; --line: #232D48;
+  --accent: #8DA2FF; --accent-fg: #0B1020; --accent-soft: #1A2547; --code-bg: #070B16; --code-fg: #D6DEF5;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--bg);
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; gap: 16px; height: 56px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 17px; text-decoration: none; white-space: nowrap; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+.links { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.links::-webkit-scrollbar { display: none; }
+.links a {
+  font-size: 14px; font-weight: 500; text-decoration: none; color: var(--muted);
+  padding: 6px 10px; border-radius: 6px; white-space: nowrap;
+}
+.links a:hover { color: var(--fg); }
+.links a.on { color: var(--accent); background: var(--accent-soft); }
+.theme {
+  flex: none; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--fg); cursor: pointer; display: grid; place-items: center;
+}
+.theme:hover { border-color: var(--accent); }
+
+/* hero */
+.hero { padding-block: 64px 72px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--accent); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -0.03em; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.role { margin-top: 16px; font-family: var(--font-mono); font-size: 15px; color: var(--fg); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.role i { font-style: normal; color: var(--line); }
+.caret { display: inline-block; width: 9px; height: 1.05em; background: var(--accent); vertical-align: -3px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.lede { margin-top: 24px; max-width: 54ch; color: var(--muted); font-size: 17px; }
+.lede + .lede { margin-top: 12px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 8px;
+  font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line);
+  background: var(--surface); color: var(--fg); cursor: pointer; font-family: inherit;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+
+.nb { background: var(--code-bg); color: var(--code-fg); border-radius: 12px; border: 1px solid var(--line); overflow: hidden; min-width: 0; }
+.nb-bar { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #ffffff1a; font-family: var(--font-mono); font-size: 12px; color: var(--c-com); }
+.nb pre { margin: 0; padding: 18px 16px; font-family: var(--font-mono); font-size: 13px; line-height: 1.75; overflow-x: auto; }
+.k { color: var(--c-kw); } .s { color: var(--c-str); } .c { color: var(--c-com); }
+
+/* sections */
+section.block { border-top: 1px solid var(--line); padding-block: 64px; }
+.row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px 48px; }
+.label { font-family: var(--font-mono); font-size: 13px; color: var(--accent); padding-top: 8px; }
+.row h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 20px; }
+.prose { color: var(--muted); max-width: 62ch; }
+.prose + .prose { margin-top: 14px; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 32px; }
+.facts div { min-width: 0; }
+.facts b { display: block; font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+.facts span { font-size: 14px; color: var(--muted); }
+
+/* skills */
+.skills { margin: 0; display: grid; }
+.skills > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 8px 24px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.skills > div:first-child { padding-top: 0; }
+.skills dt { font-weight: 600; font-size: 15px; }
+.skills dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-mono); font-size: 13px; padding: 3px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+/* projects */
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.proj + .proj { margin-top: 20px; }
+.proj h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.015em; }
+.proj .desc { margin-top: 10px; color: var(--muted); max-width: 60ch; }
+.feat { list-style: none; padding: 0; margin: 20px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
+.feat li { position: relative; padding-left: 20px; font-size: 15px; }
+.feat li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-family: var(--font-mono); font-weight: 500; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.proj .btn { margin-top: 22px; padding: 9px 16px; font-size: 14px; }
+
+/* experience */
+.job { border-left: 2px solid var(--accent); padding-left: 24px; }
+.job .when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.job h3 { font-size: 1.4rem; font-weight: 700; margin: 6px 0 14px; }
+.job ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 6px; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.two h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; }
+.edu b { display: block; font-size: 17px; }
+.edu span { color: var(--muted); font-size: 15px; display: block; }
+.certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.certs li { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 15px; }
+
+.objective { font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; max-width: 36em; }
+
+/* contact */
+.contact-list { display: grid; gap: 0; margin-top: 24px; max-width: 560px; }
+.contact-list > div { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.contact-list dt { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.contact-list dd { margin: 0; overflow-wrap: anywhere; font-size: 15px; }
+.contact-list a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.copy { font-family: var(--font-mono); font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .label { padding-top: 0; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .hero { padding-block: 40px 48px; }
+  section.block { padding-block: 48px; }
+  .skills > div { grid-template-columns: minmax(0, 1fr); }
+  .feat { grid-template-columns: minmax(0, 1fr); }
+  .proj { padding: 20px; }
+  .contact-list > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .contact-list dt { grid-column: 1 / -1; }
+  .brand small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .caret { animation: none; }
+}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">ALEX<span>.</span><small style="font-weight:500;font-size:13px;color:var(--muted);margin-left:6px;font-family:var(--font-mono)">portfolio</small></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Toggle light and dark theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">// hello, world</p>
+      <h1>Hi, I'm <em>Alex!</em></h1>
+      <p class="role"><span>Python Developer</span><i>|</i><span>Data Analyst</span><i>|</i><span>Machine Learning Enthusiast</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="lede">I am an M.Sc. Mathematics graduate with a strong interest in Python development, Data Analytics and Machine Learning.</p>
+      <p class="lede">I enjoy solving real-world problems through programming, analyzing data and building practical applications using modern technologies. I am passionate about continuous learning and developing my technical skills to build a successful career in the IT industry.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="#contact">Contact Me</a>
+      </div>
+    </div>
+    <div class="nb" aria-label="Illustrative Python snippet">
+      <div class="nb-bar"><span>price_model.py</span><span>illustrative</span></div>
+<pre><span class="k">import</span> joblib
+<span class="k">import</span> pandas <span class="k">as</span> pd
+
+<span class="c"># model trained with scikit-learn</span>
+model = joblib.load(<span class="s">"car_price.pkl"</span>)
+
+car = pd.DataFrame([{
+    <span class="s">"brand"</span>: <span class="s">"..."</span>,
+    <span class="s">"year"</span>: <span class="s">...</span>,
+    <span class="s">"km_driven"</span>: <span class="s">...</span>,
+    <span class="s">"fuel"</span>: <span class="s">"..."</span>,
+}])
+
+<span class="c"># served by FastAPI, shown in Streamlit</span>
+price = model.predict(car)[<span class="s">0</span>]</pre>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap row">
+    <p class="label">01 / about</p>
+    <div>
+      <h2>About Me</h2>
+      <p class="prose">I completed my M.Sc. in Mathematics from Thiagarajar College, Madurai, in 2024.</p>
+      <p class="prose">I have professional experience as an E-commerce Executive, where I worked with Amazon, Flipkart and Meesho seller platforms, handling product listings, catalog management and quality checks.</p>
+      <p class="prose">Currently, I am focusing on improving my programming, database management, backend development and machine learning skills through practical projects. My goal is to become a skilled Python Developer and Data Analyst.</p>
+      <div class="facts">
+        <div><b>M.Sc. Mathematics</b><span>Thiagarajar College, 2024</span></div>
+        <div><b>2 projects</b><span>ML app and sales analytics</span></div>
+        <div><b>1 year</b><span>E-commerce seller operations</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap row">
+    <p class="label">02 / skills</p>
+    <div>
+      <h2>Technical Skills</h2>
+      <dl class="skills">
+        <div><dt>Programming</dt><dd><span class="chip">Python</span></dd></div>
+        <div><dt>Data Analysis</dt><dd><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Excel</span><span class="chip">Matplotlib</span></dd></div>
+        <div><dt>Database</dt><dd><span class="chip">SQL</span><span class="chip">PostgreSQL</span></dd></div>
+        <div><dt>Machine Learning</dt><dd><span class="chip">Scikit-learn</span><span class="chip">Regression</span><span class="chip">Data Preprocessing</span><span class="chip">Model Evaluation</span></dd></div>
+        <div><dt>Backend Development</dt><dd><span class="chip">FastAPI</span></dd></div>
+        <div><dt>Application Development</dt><dd><span class="chip">Streamlit</span></dd></div>
+        <div><dt>Data Visualization</dt><dd><span class="chip">Power BI</span></dd></div>
+        <div><dt>Development Tools</dt><dd><span class="chip">VS Code</span><span class="chip">Jupyter Notebook</span><span class="chip">Git</span><span class="chip">GitHub</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap row">
+    <p class="label">03 / projects</p>
+    <div>
+      <h2>Projects</h2>
+      <article class="proj">
+        <h3>Used Car Price Prediction System</h3>
+        <p class="desc">Developed a Machine Learning application to predict the selling price of used cars based on vehicle details.</p>
+        <ul class="feat">
+          <li>Data cleaning and preprocessing</li>
+          <li>Machine Learning model training</li>
+          <li>Used car price prediction</li>
+          <li>FastAPI backend integration</li>
+          <li>Interactive Streamlit frontend</li>
+          <li>Data visualization and analysis</li>
+        </ul>
+        <div class="tags"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Scikit-learn</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">Joblib</span><span class="chip">Matplotlib</span></div>
+        <a class="btn" href="https://github.com/Thealexj2002/Car-price-prediction" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+      </article>
+      <article class="proj">
+        <h3>E-commerce Sales Analytics</h3>
+        <p class="desc">Developed an analytics project to understand e-commerce sales performance and business trends.</p>
+        <ul class="feat">
+          <li>Sales data analysis</li>
+          <li>Revenue calculation</li>
+          <li>Product performance analysis</li>
+          <li>Category-wise sales analysis</li>
+          <li>Data visualization</li>
+        </ul>
+        <div class="tags"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">SQL</span><span class="chip">Excel</span><span class="chip">Power BI</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap row">
+    <p class="label">04 / experience</p>
+    <div>
+      <h2>Work Experience</h2>
+      <div class="job">
+        <p class="when">May 2024 &ndash; April 2025</p>
+        <h3>E-commerce Executive</h3>
+        <ul>
+          <li>Managed product listings across Amazon, Flipkart and Meesho.</li>
+          <li>Updated product information and catalog details.</li>
+          <li>Handled product image uploads.</li>
+          <li>Worked on catalog quality checks.</li>
+          <li>Managed e-commerce seller platform operations.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="education">
+  <div class="wrap row">
+    <p class="label">05 / education</p>
+    <div class="two">
+      <div class="edu">
+        <h3>Education</h3>
+        <b>M.Sc. Mathematics</b>
+        <span>Thiagarajar College, Madurai</span>
+        <span>Year of Completion: 2024</span>
+      </div>
+      <div>
+        <h3>Certifications &amp; Training</h3>
+        <ul class="certs">
+          <li>Data Science and Data Analysis Training &ndash; Revamp Academy</li>
+          <li>Power BI Basic Certificate</li>
+          <li>SQL Basic Certificate &ndash; HackerRank</li>
+          <li>R Environment for Applied Mathematics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="objective">
+  <div class="wrap row">
+    <p class="label">06 / objective</p>
+    <div>
+      <h2>Career Objective</h2>
+      <p class="objective">To obtain an opportunity in the IT industry where I can apply my Python programming, analytical thinking and problem-solving skills while continuously learning new technologies and contributing to organizational growth.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap row">
+    <p class="label">07 / contact</p>
+    <div>
+      <h2>Contact Me</h2>
+      <p class="prose">I am interested in opportunities related to Python Development, Data Analytics and Machine Learning.</p>
+      <dl class="contact-list">
+        <div><dt>Email</dt><dd><a href="mailto:alexpandi2706@gmail.com" id="mail">alexpandi2706@gmail.com</a></dd><dd><button class="copy" type="button" id="copy">Copy</button></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/alexpandi-j-1906a8305/" target="_blank" rel="noopener">alexpandi-j-1906a8305</a></dd><dd></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Thealexj2002" target="_blank" rel="noopener">github.com/Thealexj2002</a></dd><dd></dd></div>
+        <div><dt>Location</dt><dd>Tamil Nadu, India</dd><dd></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>&copy; 2026 Alex</span><span>Python &middot; Data &middot; Machine Learning</span></div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  document.getElementById("theme").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  var btn = document.getElementById("copy");
+  btn.addEventListener("click", function () {
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("mail"));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    };
+    try { navigator.clipboard.writeText("alexpandi2706@gmail.com").then(done, fallback); } catch (e) { fallback(); }
+  });
+
+  var links = [].slice.call(document.querySelectorAll(".links a"));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && map[e.target.id]) {
+          links.forEach(function (a) { a.classList.remove("on"); });
+          map[e.target.id].classList.add("on");
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+})();
+</script>
